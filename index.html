@@ -260,6 +260,14 @@
             height: 3px;
             background: linear-gradient(90deg, var(--accent), var(--accent-2));
         }
+        .section-note {
+            margin: -2rem auto 0;
+            max-width: 620px;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #8a8a8a;
+        }
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -351,7 +359,7 @@
         .github-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.6rem;
             padding: 0.75rem 1.5rem;
             margin-top: 1rem;
             background: rgba(0, 212, 255, 0.1);
@@ -362,6 +370,15 @@
             font-family: 'Fira Code', monospace;
             font-size: 0.9rem;
             transition: all 0.3s;
+        }
+        .github-btn::before {
+            content: '';
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            background-color: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M8%200C3.58%200%200%203.58%200%208c0%203.54%202.29%206.53%205.47%207.59.4.07.55-.17.55-.38%200-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01%201.08.58%201.23.82.72%201.21%201.87.87%202.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95%200-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12%200%200%20.67-.21%202.2.82.64-.18%201.32-.27%202-.27.68%200%201.36.09%202%20.27%201.53-1.04%202.2-.82%202.2-.82.44%201.1.16%201.92.08%202.12.51.56.82%201.27.82%202.15%200%203.07-1.87%203.75-3.65%203.95.29.25.54.73.54%201.48%200%201.07-.01%201.93-.01%202.2%200%20.21.15.46.55.38A8.01%208.01%200%200%200%2016%208c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M8%200C3.58%200%200%203.58%200%208c0%203.54%202.29%206.53%205.47%207.59.4.07.55-.17.55-.38%200-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01%201.08.58%201.23.82.72%201.21%201.87.87%202.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95%200-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12%200%200%20.67-.21%202.2.82.64-.18%201.32-.27%202-.27.68%200%201.36.09%202%20.27%201.53-1.04%202.2-.82%202.2-.82.44%201.1.16%201.92.08%202.12.51.56.82%201.27.82%202.15%200%203.07-1.87%203.75-3.65%203.95.29.25.54.73.54%201.48%200%201.07-.01%201.93-.01%202.2%200%20.21.15.46.55.38A8.01%208.01%200%200%200%2016%208c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E") no-repeat center / contain;
         }
         .github-btn:hover {
             background: var(--accent-2);
@@ -430,8 +447,13 @@
             transition: all 0.3s;
         }
         .achievement-card::before {
-            content: '⚡';
-            font-size: 2rem;
+            content: '';
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+            background-color: var(--accent-3);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M7%202v11h3v9l7-12h-4l4-8z'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M7%202v11h3v9l7-12h-4l4-8z'/%3E%3C/svg%3E") no-repeat center / contain;
         }
         .achievement-card:hover {
             transform: translateX(15px);
@@ -491,8 +513,30 @@
             box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
         }
         .contact-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 1rem;
+            background-color: var(--accent-2);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            transition: background-color 0.3s;
+        }
+        .contact-card:hover .contact-icon { background-color: var(--accent); }
+        .icon-mail {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M20%204H4c-1.1%200-1.99.9-1.99%202L2%2018c0%201.1.9%202%202%202h16c1.1%200%202-.9%202-2V6c0-1.1-.9-2-2-2zm0%204l-8%205-8-5V6l8%205%208-5v2z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M20%204H4c-1.1%200-1.99.9-1.99%202L2%2018c0%201.1.9%202%202%202h16c1.1%200%202-.9%202-2V6c0-1.1-.9-2-2-2zm0%204l-8%205-8-5V6l8%205%208-5v2z'/%3E%3C/svg%3E");
+        }
+        .icon-linkedin {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19%200h-14c-2.761%200-5%202.239-5%205v14c0%202.761%202.239%205%205%205h14c2.762%200%205-2.239%205-5v-14c0-2.761-2.238-5-5-5zm-11%2019h-3v-11h3v11zm-1.5-12.268c-.966%200-1.75-.79-1.75-1.764s.784-1.764%201.75-1.764%201.75.79%201.75%201.764-.783%201.764-1.75%201.764zm13.5%2012.268h-3v-5.604c0-3.368-4-3.113-4%200v5.604h-3v-11h3v1.765c1.397-2.586%207-2.777%207%202.476v6.759z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19%200h-14c-2.761%200-5%202.239-5%205v14c0%202.761%202.239%205%205%205h14c2.762%200%205-2.239%205-5v-14c0-2.761-2.238-5-5-5zm-11%2019h-3v-11h3v11zm-1.5-12.268c-.966%200-1.75-.79-1.75-1.764s.784-1.764%201.75-1.764%201.75.79%201.75%201.764-.783%201.764-1.75%201.764zm13.5%2012.268h-3v-5.604c0-3.368-4-3.113-4%200v5.604h-3v-11h3v1.765c1.397-2.586%207-2.777%207%202.476v6.759z'/%3E%3C/svg%3E");
+        }
+        .icon-github {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M8%200C3.58%200%200%203.58%200%208c0%203.54%202.29%206.53%205.47%207.59.4.07.55-.17.55-.38%200-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01%201.08.58%201.23.82.72%201.21%201.87.87%202.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95%200-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12%200%200%20.67-.21%202.2.82.64-.18%201.32-.27%202-.27.68%200%201.36.09%202%20.27%201.53-1.04%202.2-.82%202.2-.82.44%201.1.16%201.92.08%202.12.51.56.82%201.27.82%202.15%200%203.07-1.87%203.75-3.65%203.95.29.25.54.73.54%201.48%200%201.07-.01%201.93-.01%202.2%200%20.21.15.46.55.38A8.01%208.01%200%200%200%2016%208c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M8%200C3.58%200%200%203.58%200%208c0%203.54%202.29%206.53%205.47%207.59.4.07.55-.17.55-.38%200-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01%201.08.58%201.23.82.72%201.21%201.87.87%202.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95%200-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12%200%200%20.67-.21%202.2.82.64-.18%201.32-.27%202-.27.68%200%201.36.09%202%20.27%201.53-1.04%202.2-.82%202.2-.82.44%201.1.16%201.92.08%202.12.51.56.82%201.27.82%202.15%200%203.07-1.87%203.75-3.65%203.95.29.25.54.73.54%201.48%200%201.07-.01%201.93-.01%202.2%200%20.21.15.46.55.38A8.01%208.01%200%200%200%2016%208c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E");
         }
         .contact-card h3 {
             font-family: 'Fira Code', monospace;
@@ -559,7 +603,7 @@
                 <div class="terminal-text">
                     <span class="typing-effect" id="typingText">Signal Processing Enthusiast | Embedded Systems Tinkerer</span>
                 </div>
-                <div class="bazinga">"In a world of analog chaos, I bring digital order" 🎯</div>
+                <div class="bazinga">"In a world of analog chaos, I bring digital order"</div>
                 <div class="hero-buttons">
                     <a href="#projects" class="btn">View Projects</a>
                     <a href="#contact" class="btn btn-secondary">Get In Touch</a>
@@ -573,7 +617,54 @@
                 <div class="projects-grid">
                     <div class="project-card" onclick="this.classList.toggle('expanded')">
                         <h3>
-                            GantryMate-200
+                            Ambient Backscatter
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span class="status-indicator"></span>
+                                <span class="expand-icon">+</span>
+                            </div>
+                        </h3>
+                        <div class="tech-stack">
+                            <span class="tech-tag">RF</span>
+                            <span class="tech-tag">GNU Radio</span>
+                            <span class="tech-tag">HackRF One</span>
+                            <span class="tech-tag">LTspice</span>
+                            <span class="tech-tag">KiCad</span>
+                        </div>
+                        <div>Battery-free tag that talks by reflecting the FM signals already in the air</div>
+                        <div class="project-details">
+                            <p>Designing an ambient backscatter tag for the FM broadcast band, 88 to 108 MHz, that runs without a battery. It uses a dual-antenna architecture so that GSM-900 energy harvesting stays separate from backscatter modulation instead of the two fighting each other.</p>
+                            <p>Designed and laid out the PCB for the RF energy-harvesting frontend.</p>
+                            <p>Modelled a Dickson charge pump and the bq25570 PMIC in LTspice to pull out power conversion efficiency curves and input impedance before committing to a board.</p>
+                            <p>Built GNU Radio flowgraphs driving a HackRF One to receive the backscattered FM signal and characterise it across test iterations.</p>
+                        </div>
+                        <a href="https://github.com/moonknightnotfound/Aura" target="_blank" class="github-btn" onclick="event.stopPropagation()">
+                            View on GitHub
+                        </a>
+                    </div>
+
+                    <div class="project-card" onclick="this.classList.toggle('expanded')">
+                        <h3>
+                            UWB for Security Applications
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span class="status-indicator"></span>
+                                <span class="expand-icon">+</span>
+                            </div>
+                        </h3>
+                        <div class="tech-stack">
+                            <span class="tech-tag">UWB</span>
+                            <span class="tech-tag">RF</span>
+                            <span class="tech-tag">Cybersecurity</span>
+                        </div>
+                        <div>Exploring ultra-wideband radio and where it fits in security work</div>
+                        <div class="project-details">
+                            <p>Early-stage exploration of ultra-wideband ranging and localisation, and what it can and cannot be trusted to do in a security context.</p>
+                            <p>Working through how UWB links behave on real hardware, where their weak points sit, and which of those are worth testing properly.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-card" onclick="this.classList.toggle('expanded')">
+                        <h3>
+                            QRNG on ESP32
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
                                 <span class="status-indicator"></span>
                                 <span class="expand-icon">+</span>
@@ -582,48 +673,19 @@
                         <div class="tech-stack">
                             <span class="tech-tag">C</span>
                             <span class="tech-tag">ESP-IDF</span>
-                            <span class="tech-tag">Onshape</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">mbedTLS</span>
                         </div>
-                        <div>3-axis automated gantry system achieving 0.05mm precision for LED panel assembly</div>
+                        <div>Hardware random number generator that takes its entropy from zener diode noise</div>
                         <div class="project-details">
-                            <div class="project-video">
-                                <video controls>
-                                    <source src="gantry_demo.mp4" type="video/mp4">
-                                    Your browser does not support the video tag.
-                                </video>
-                            </div>
-                            <p>Designed and implemented a 3-axis automated gantry system for high-precision screwing and unscrewing of approximately 280 miniature (1 mm) screws on sensitive LED panels.</p>
-                            <p>Developed ESP32-based firmware using ESP-IDF to enable coordinated multi-axis motion, homing routines, and precise positioning control.</p>
-                            <p>Integrated NEMA 17 stepper motors driven by DRV8825 and TMC2208 stepper drivers with microstepping, along with geared DC motors for toolhead actuation to achieve controlled torque.</p>
-                            <p>Designed and fabricated a custom PCB for motor driver integration, power distribution, and control signal routing.</p>
-                            <p>Achieved sub-millimeter positioning accuracy (0.05 mm) with strong emphasis on repeatability and safe operation near delicate circuitry.</p>
+                            <p>A random number generator that does not run an algorithm to fake randomness. The entropy comes from the avalanche noise of a reverse-biased zener diode, which is a quantum-mechanical process and so is unpredictable by construction.</p>
+                            <p>The analog side is deliberately minimal: a 3.3 V zener held in avalanche breakdown at roughly 1 mA through a 1k resistor, sampled by ADC1 on GPIO34.</p>
+                            <p>Raw ADC noise is biased, so the firmware runs Von Neumann debiasing over it. Samples are read in pairs and a bit is only kept when the two land on opposite sides of a calibrated centre voltage, which cancels first-order bias at the cost of throughput.</p>
+                            <p>Every 64 debiased bytes then go through the ESP32's hardware-accelerated SHA-256 to produce 32 whitened output bytes, clearing out any correlation the debiasing stage left behind.</p>
+                            <p>Wrote a Python suite to check whether the output actually holds up: chi-square uniformity, Kolmogorov-Smirnov, Wald-Wolfowitz runs, lag-1 autocorrelation, FFT spectral analysis, the serial and poker tests, Shannon entropy, and permutation entropy, all benchmarked against Python's own random module as a reference.</p>
                         </div>
-                        <a href="https://github.com/SarvaarthN/Eklavya_Gantry" target="_blank" class="github-btn" onclick="event.stopPropagation()">
-                            <span>💻</span> View on GitHub
-                        </a>
-                    </div>
-
-                    <div class="project-card" onclick="this.classList.toggle('expanded')">
-                        <h3>
-                            SDR on FPGA
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <span class="status-indicator"></span>
-                                <span class="expand-icon">+</span>
-                            </div>
-                        </h3>
-                        <div class="tech-stack">
-                            <span class="tech-tag">Verilog</span>
-                            <span class="tech-tag">HackRF One</span>
-                            <span class="tech-tag">DSP</span>
-                        </div>
-                        <div>FPGA-based Software Defined Radio for real-time signal processing</div>
-                        <div class="project-details">
-                            <p>Developing an FPGA-based Software Defined Radio to perform real-time signal modulation and demodulation using hardware-level DSP techniques.</p>
-                            <p>Designing and implementing a custom FFT algorithm from scratch on FPGA for efficient signal processing.</p>
-                            <p>Leveraging parallel processing capabilities of FPGAs for real-time frequency domain analysis.</p>
-                        </div>
-                        <a href="https://github.com/SarvaarthN" target="_blank" class="github-btn" onclick="event.stopPropagation()">
-                            <span>💻</span> View on GitHub
+                        <a href="https://github.com/SarvaarthN/RNG" target="_blank" class="github-btn" onclick="event.stopPropagation()">
+                            View on GitHub
                         </a>
                     </div>
                 </div>
@@ -631,35 +693,62 @@
                 <h2 class="section-title" style="margin-top: 4rem;">Past Projects</h2>
                 <div class="projects-grid">
                     <div class="project-card" onclick="this.classList.toggle('expanded')">
+                        <h3>GantryMate-200 <span class="expand-icon">+</span></h3>
+                        <div class="tech-stack">
+                            <span class="tech-tag">C</span>
+                            <span class="tech-tag">ESP-IDF</span>
+                            <span class="tech-tag">KiCad</span>
+                            <span class="tech-tag">Onshape</span>
+                        </div>
+                        <div>3-axis gantry that drives 280 one-millimetre screws to 0.05 mm accuracy</div>
+                        <div class="project-details">
+                            <div class="project-video">
+                                <video controls>
+                                    <source src="gantry_demo.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <p>Designed and prototyped a 3-axis gantry for fastening and loosening roughly 280 miniature 1 mm screws on sensitive LED panels, a job that was being done by hand.</p>
+                            <p>Wrote the ESP32 firmware in ESP-IDF for coordinated multi-axis motion, homing routines, and precise positioning control.</p>
+                            <p>Drove NEMA 17 steppers through DRV8825 and TMC2208 drivers with microstepping, alongside geared DC motors for the toolhead so the screwing torque stayed controlled.</p>
+                            <p>Designed and fabricated a custom PCB for motor driver integration, power distribution, and control signal routing.</p>
+                            <p>Landed at 0.05 mm positioning accuracy. Repeatability mattered more than raw speed here, since the tool works millimetres away from live circuitry.</p>
+                        </div>
+                        <a href="https://github.com/SarvaarthN/Eklavya_Gantry" target="_blank" class="github-btn" onclick="event.stopPropagation()">
+                            View on GitHub
+                        </a>
+                    </div>
+
+                    <div class="project-card" onclick="this.classList.toggle('expanded')">
+                        <h3>SDR on FPGA <span class="expand-icon">+</span></h3>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Verilog</span>
+                            <span class="tech-tag">HackRF One</span>
+                            <span class="tech-tag">DSP</span>
+                        </div>
+                        <div>FPGA-based software defined radio for real-time signal processing</div>
+                        <div class="project-details">
+                            <p>A software defined radio built on an FPGA that modulates and demodulates signals in real time using hardware-level DSP.</p>
+                            <p>Wrote a custom FFT from scratch in Verilog rather than pulling in a vendor IP core, so the pipeline could be tuned to the sample rates I needed.</p>
+                            <p>The reason for putting it on an FPGA is parallelism: frequency domain analysis that would stall on a CPU runs comfortably in hardware.</p>
+                        </div>
+                        <a href="https://github.com/SarvaarthN" target="_blank" class="github-btn" onclick="event.stopPropagation()">
+                            View on GitHub
+                        </a>
+                    </div>
+
+                    <div class="project-card" onclick="this.classList.toggle('expanded')">
                         <h3>12 Hr Clock <span class="expand-icon">+</span></h3>
                         <div class="tech-stack">
-                            <span class="tech-tag">KiCAD</span>
+                            <span class="tech-tag">KiCad</span>
                         </div>
                         <div>Precise timing system with custom PCB design</div>
                         <div class="project-details">
-                            <p>Developed a precise timing system using crystal oscillators and frequency dividers to drive the clock's logic.</p>
-                            <p>Designed a custom PCB to integrate the logic circuit, ensuring reliable and accurate timekeeping.</p>
+                            <p>Built a timing system around crystal oscillators and frequency dividers to drive the clock's logic.</p>
+                            <p>Designed a custom PCB to integrate the logic circuit and keep the timekeeping reliable.</p>
                         </div>
                         <a href="https://github.com/SarvaarthN/12-Hr-Clock" target="_blank" class="github-btn" onclick="event.stopPropagation()">
-                            <span>💻</span> View on GitHub
-                        </a>
-                    </div>
-                        
-                    <div class="project-card" onclick="this.classList.toggle('expanded')">
-                        <h3>Class Booking System <span class="expand-icon">+</span></h3>
-                        <div class="tech-stack">
-                            <span class="tech-tag">HTML</span>
-                            <span class="tech-tag">CSS</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">Firebase</span>
-                        </div>
-                        <div>Web-based application for streamlined class scheduling and management.</div>
-                        <div class="project-details">
-                            <p><strong>Role-Based Access:</strong> Implemented login for students and teachers using Firebase.</p>
-                            <p><strong>Personalized Dashboards:</strong> Created dynamic interfaces where students book classes and teachers manage their schedules in real-time.</p>
-                        </div>
-                        <a href="https://github.com/SarvaarthN/DTI" target="_blank" class="github-btn" onclick="event.stopPropagation()">
-                            <span>💻</span> View on GitHub
+                            View on GitHub
                         </a>
                     </div>
 
@@ -668,10 +757,9 @@
                         <div class="tech-stack">
                             <span class="tech-tag">C++</span>
                         </div>
-                        <div>Aircraft message encoder for Mode-S ADS-B standard</div>
+                        <div>Aircraft message encoder for the Mode-S ADS-B standard</div>
                         <div class="project-details">
-                            <p>Developed a program to encode aircraft messages in accordance with the Mode-S ADS-B standard.</p>
-                            <p>Implemented precise message formatting and encoding protocols for aviation communication systems.</p>
+                            <p>Wrote a program that encodes aircraft messages to the Mode-S ADS-B standard, following the spec's message formatting and encoding rules.</p>
                         </div>
                     </div>
 
@@ -680,16 +768,131 @@
                         <div class="tech-stack">
                             <span class="tech-tag">Python</span>
                             <span class="tech-tag">Tkinter</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Firebase</span>
                         </div>
-                        <div>Award-winning chemistry learning platform</div>
+                        <div>Chemistry simulation and game-based learning platform</div>
                         <div class="project-details">
-                            <p>Developed an interactive chemistry simulation and game-based learning platform to improve conceptual understanding of chemistry.</p>
-                            <p>Implemented Python-based rule-driven logic where user inputs determine outcomes.</p>
-                            <p>Designed and built educational mini-games that reinforce chemistry concepts through challenges.</p>
-                            <p>Showcased at the CBSE National Science Exhibition, earning recognition for innovation.</p>
+                            <p>An interactive chemistry simulator built to make the concepts stick better than reading them does.</p>
+                            <p>Rule-driven logic in Python maps what the user does to an outcome, with an image shown back as feedback to mimic a viva-style evaluation.</p>
+                            <p>Designed mini-games with scoring and progressive difficulty to reinforce the concepts through practice.</p>
+                            <p>Built the GUI in Tkinter for real-time interaction and visualisation, backed by a dual MySQL and Firebase data layer.</p>
+                            <p>Showcased at the CBSE National Science Exhibition, where it won at the national level.</p>
                         </div>
                         <a href="https://github.com/SarvaarthN/CHEMSIM" target="_blank" class="github-btn" onclick="event.stopPropagation()">
-                            <span>💻</span> View on GitHub
+                            View on GitHub
+                        </a>
+                    </div>
+
+                    <div class="project-card" onclick="this.classList.toggle('expanded')">
+                        <h3>Predictive Maintenance System <span class="expand-icon">+</span></h3>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">C</span>
+                            <span class="tech-tag">ESP-IDF</span>
+                            <span class="tech-tag">FreeRTOS</span>
+                        </div>
+                        <div>Classifies motor faults from logged vibration and thermal data</div>
+                        <div class="project-details">
+                            <p>Trained Random Forest and LSTM models on logged vibration and thermal data to classify motor fault conditions before they turn into failures.</p>
+                            <p>Built a Python pipeline for feature extraction, labelling, and model evaluation over the time-series sensor streams.</p>
+                            <p>Wrote the ESP32 firmware that samples a MAX31865 over SPI and an ADXL345 over I2C, running the two as concurrent FreeRTOS tasks so neither starves the other.</p>
+                            <p>Designed a custom PCB for sensor integration and power distribution.</p>
+                        </div>
+                        <a href="https://github.com/SarvaarthN/PredictiveMaintenance" target="_blank" class="github-btn" onclick="event.stopPropagation()">
+                            View on GitHub
+                        </a>
+                    </div>
+
+                </div>
+
+                <h2 class="section-title" style="margin-top: 4rem;">Side Quests</h2>
+                <p class="section-note">Web things I built because somebody needed them, mostly on weekends.</p>
+                <div class="projects-grid">
+                    <div class="project-card" onclick="this.classList.toggle('expanded')">
+                        <h3>SRA Inventory Management System <span class="expand-icon">+</span></h3>
+                        <div class="tech-stack">
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Redis</span>
+                        </div>
+                        <div>Browser-based inventory system for the SRA robotics lab</div>
+                        <div class="project-details">
+                            <p>Built to track the components, tools, and modules that move between SRA projects, which until then lived in a spreadsheet nobody kept current.</p>
+                            <p>Covers the full set of create, read, update, and delete operations, plus search, filtering, and CSV export for stock-taking.</p>
+                        </div>
+                        <a href="https://github.com/SarvaarthN/SRA_Inventory" target="_blank" class="github-btn" onclick="event.stopPropagation()">
+                            View on GitHub
+                        </a>
+                    </div>
+
+                    <div class="project-card" onclick="this.classList.toggle('expanded')">
+                        <h3>The Integrative Dietitian <span class="expand-icon">+</span></h3>
+                        <div class="tech-stack">
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Redis</span>
+                            <span class="tech-tag">Stripe</span>
+                            <span class="tech-tag">Vercel</span>
+                        </div>
+                        <div>Live booking site for a UK-registered medical dietitian</div>
+                        <div class="project-details">
+                            <p>Built and shipped the whole thing, from the frontend through to deployment on Vercel with a custom domain. It is in production and taking real bookings.</p>
+                            <p>Integrated Stripe Checkout so clients pay an appointment deposit up front, which then triggers confirmation and receipt emails.</p>
+                            <p>Automated the scheduling side through the Google Calendar API: a booking creates the event on the dietitian's calendar and emails the client their intake form, with no manual step in between.</p>
+                        </div>
+                        <a href="https://github.com/prachi-ak/dietitianprachi-website" target="_blank" class="github-btn" onclick="event.stopPropagation()">
+                            View on GitHub
+                        </a>
+                    </div>
+
+                    <div class="project-card" onclick="this.classList.toggle('expanded')">
+                        <h3>Ingredient Calculator <span class="expand-icon">+</span></h3>
+                        <div class="tech-stack">
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">Redis</span>
+                            <span class="tech-tag">Vercel</span>
+                        </div>
+                        <div>Recipe scaling tool that does the arithmetic for you</div>
+                        <div class="project-details">
+                            <p>Save a recipe once, then scale it three ways: by the number of servings, by how much of a base ingredient you actually have in the cupboard, or by the finished weight you want to end up with.</p>
+                            <p>Handles unit conversion across weights, volumes, and plain counts, using per-ingredient densities so that a cup of flour and a cup of water do not come out the same.</p>
+                            <p>Includes reference tables for spoon and cup sizes, regional variations, oven temperatures, and baker's percentages.</p>
+                            <p>Built on Next.js with Upstash Redis for storage, and email and password auth using scrypt hashing with JWT sessions. Deployed on Vercel.</p>
+                        </div>
+                        <a href="https://github.com/SarvaarthN/ingredients_calculator" target="_blank" class="github-btn" onclick="event.stopPropagation()">
+                            View on GitHub
+                        </a>
+                    </div>
+
+                    <div class="project-card" onclick="this.classList.toggle('expanded')">
+                        <h3>Hospital Management System <span class="expand-icon">+</span></h3>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">SQLAlchemy</span>
+                        </div>
+                        <div>Scheduling and record management for a hospital</div>
+                        <div class="project-details">
+                            <p>Built a hospital management system on Flask, with SQLAlchemy models covering patients, appointments, and staff.</p>
+                            <p>Designed separate admin and user routes for scheduling, record management, and department-wise data handling.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-card" onclick="this.classList.toggle('expanded')">
+                        <h3>Class Booking System <span class="expand-icon">+</span></h3>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Firebase</span>
+                        </div>
+                        <div>Class scheduling app for students and teachers</div>
+                        <div class="project-details">
+                            <p>Implemented role-based login for students and teachers using Firebase.</p>
+                            <p>Built separate dashboards for each role, so students book classes and teachers manage their schedules against the same live data.</p>
+                        </div>
+                        <a href="https://github.com/SarvaarthN/DTI" target="_blank" class="github-btn" onclick="event.stopPropagation()">
+                            View on GitHub
                         </a>
                     </div>
                 </div>
@@ -715,12 +918,12 @@
                         <h3>B.Tech in Electronics and Telecommunication</h3>
                         <div class="institution">Veermata Jijabai Technological Institute, Mumbai</div>
                         <div>Minor in Cybersecurity</div>
-                        <div class="score">CGPA: 9.78 / 10.0</div>
+                        <div class="score">CGPA: 9.66 / 10.0</div>
                     </div>
                     <div class="education-card">
                         <h3>B.S. in Data Science and Application</h3>
                         <div class="institution">Indian Institute of Technology, Madras (Correspondence)</div>
-                        <div class="score">CGPA: 9.81 / 10.0</div>
+                        <div class="score">CGPA: 9.61 / 10.0</div>
                     </div>
                     <div class="education-card">
                         <h3>Grade XII - CBSE</h3>
@@ -741,17 +944,17 @@
                 <h2 class="section-title">Initiate Connection</h2>
                 <div class="contact-grid">
                     <div class="contact-card">
-                        <div class="contact-icon">📧</div>
+                        <div class="contact-icon icon-mail"></div>
                         <h3>Email</h3>
                         <a href="mailto:sarvaarthnarang@gmail.com">sarvaarthnarang@gmail.com</a>
                     </div>
                     <div class="contact-card">
-                        <div class="contact-icon">💼</div>
+                        <div class="contact-icon icon-linkedin"></div>
                         <h3>LinkedIn</h3>
                         <a href="https://linkedin.com/in/sarvaarth" target="_blank">linkedin.com/in/sarvaarth</a>
                     </div>
                     <div class="contact-card">
-                        <div class="contact-icon">💻</div>
+                        <div class="contact-icon icon-github"></div>
                         <h3>GitHub</h3>
                         <a href="https://github.com/SarvaarthN" target="_blank">github.com/SarvaarthN</a>
                     </div>
@@ -907,7 +1110,7 @@
         const texts = [
             'Signal Processing Enthusiast | Embedded Systems Tinkerer',
             'Obsessed with signals, systems, automation, and smart hardware',
-            'Equally passionate about cricket 🏏'
+            'Equally passionate about cricket'
         ];
         let textIndex = 0, charIndex = 0, isDeleting = false;
         
