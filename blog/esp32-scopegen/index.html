@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I turned an ESP32 into an oscilloscope and function generator that runs in a browser - Sarvaarth Narang</title>
+    <meta name="description" content="How I turned an ESP32 into a 3-channel oscilloscope and function generator that runs in a browser, and the two bugs that made its waves look wrong.">
+    <meta name="theme-color" content="#f4f0e4">
+    <link rel="canonical" href="https://sarvaarthn.github.io/blog/esp32-scopegen/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sarvaarthn.github.io/blog/esp32-scopegen/">
+    <meta property="og:title" content="I turned an ESP32 into an oscilloscope and function generator that runs in a browser">
+    <meta property="og:description" content="How I turned an ESP32 into a 3-channel oscilloscope and function generator that runs in a browser, and the two bugs that made its waves look wrong.">
+    <meta property="og:image" content="https://sarvaarthn.github.io/blog/esp32-scopegen/images/01-gui.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%23a12867%27 d=%27M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z%27/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Aeronautical chart palette */
+            --paper: #f4f0e4;
+            --card: #fbf9f3;
+            --ink: #1b2740;
+            --ink-soft: #4b5670;
+            --muted: #6e7588;
+            --blue: #2a5797;
+            --blue-tint: rgba(42, 87, 151, 0.08);
+            --magenta: #a12867;
+            --magenta-tint: rgba(161, 40, 103, 0.08);
+            --amber: #b86a14;
+            --beacon: #d6403a;
+            --taxi: #f2c037;
+            --taxi-dark: #e3ad1c;
+            --rule: rgba(27, 39, 64, 0.14);
+            --shadow: 0 10px 30px rgba(27, 39, 64, 0.10);
+            --mono: 'IBM Plex Mono', ui-monospace, monospace;
+            --sans: 'IBM Plex Sans', system-ui, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--sans);
+            color: var(--ink);
+            line-height: 1.7;
+            background:
+                linear-gradient(rgba(42, 87, 151, 0.07) 1px, transparent 1px) 0 0 / 120px 120px,
+                linear-gradient(90deg, rgba(42, 87, 151, 0.07) 1px, transparent 1px) 0 0 / 120px 120px,
+                var(--paper);
+        }
+        a { color: var(--blue); }
+        a:hover { color: var(--magenta); }
+        :focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; }
+        nav { background: rgba(244, 240, 228, 0.95); border-bottom: 1px solid var(--rule); padding: 0.9rem 1.25rem; }
+        nav .container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        nav .back { font-family: var(--mono); font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; }
+        nav .back:hover { color: var(--magenta); }
+        .nav-logo {
+            font-family: var(--mono);
+            font-weight: 500;
+            font-size: 1.2rem;
+            letter-spacing: 0.08em;
+            color: var(--ink);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-logo::before {
+            content: '';
+            width: 22px;
+            height: 22px;
+            background-color: var(--magenta);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") no-repeat center / contain;
+            transform: rotate(90deg);
+        }
+        article { max-width: 780px; margin: 2.5rem auto 4rem; padding: 3rem; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--blue); border-radius: 8px; }
+        .meta { font-family: var(--mono); font-size: 0.85rem; color: var(--magenta); margin-bottom: 0.75rem; }
+        h1 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.2; margin-bottom: 1.5rem; text-wrap: balance; }
+        h2 { font-size: 1.55rem; line-height: 1.3; margin: 2.75rem 0 0.9rem; }
+        h3 { font-size: 1.15rem; margin: 1.9rem 0 0.6rem; color: var(--blue); }
+        p, ul { margin-bottom: 1.1rem; }
+        ul { padding-left: 1.3rem; }
+        li { margin-bottom: 0.6rem; }
+        code { font-family: var(--mono); font-size: 0.9em; background: var(--blue-tint); padding: 0.1em 0.35em; border-radius: 4px; }
+        pre { background: var(--ink); color: #f4f0e4; padding: 1rem 1.2rem; border-radius: 6px; overflow-x: auto; margin-bottom: 1.2rem; }
+        pre code { background: none; padding: 0; font-size: 0.86rem; }
+        figure { margin: 1.75rem 0; }
+        figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; }
+        figure.narrow { max-width: 170px; margin-left: auto; margin-right: auto; }
+        figcaption { font-size: 0.88rem; line-height: 1.5; color: var(--muted); margin-top: 0.6rem; text-align: center; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.2rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+        th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+        th { font-family: var(--mono); font-weight: 500; font-size: 0.82rem; color: var(--blue); }
+        td:first-child { color: var(--ink-soft); }
+        footer { background: var(--ink); color: #c9cfdc; padding: 2rem; text-align: center; font-family: var(--mono); font-size: 0.88rem; }
+        @media (max-width: 768px) {
+            article { margin: 0; padding: 2rem 1.15rem; border-width: 0; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="../../" class="nav-logo" aria-label="Sarvaarth Narang, home">VT-SRN</a>
+            <a href="../../#projects" class="back">&larr; projects[]</a>
+        </div>
+    </nav>
+    <main>
+        <article>
+            <p class="meta">Sarvaarth Narang &middot; <time datetime="2026-12-28">28 December 2026</time></p>
+            <h1>I turned an ESP32 into an oscilloscope and function generator that runs in a browser</h1>
+<p>I wanted an oscilloscope and didn't have one lying around. What I did have was an ESP32, and I knew its analog-to-digital converter was good enough to act like one.</p>
+<p>So I built <strong>ScopeGen</strong>, firmware that turns an ESP32 board into a 3-channel oscilloscope, which shows you what a signal is doing. Then I added a 2-channel function generator, which makes signals to test with. Why? The chip has two digital-to-analog converters, so why not.</p>
+<p>There's no app to install. The board creates its own Wi-Fi network and serves the whole interface as a web page.</p>
+<figure><a href="images/01-gui.png"><img src="images/01-gui.png" alt="The ScopeGen interface in a browser, showing a pink sine wave on a dark grid with the controls on the right" width="1908" height="944"></a><figcaption>The scope screen, served by the ESP32 itself, showing a 500 Hz sine on channel 3. The function generator is further down the same page.</figcaption></figure>
+<h2>What it does</h2>
+<p><strong>The oscilloscope</strong> has three channels and samples at up to 600,000 readings per second, shared between the channels you turn on. It has the controls you'd expect: volts and time per division, edge triggering, single-shot capture and autoset. It also measures frequency, peak-to-peak voltage and RMS, and has cursors, an FFT and CSV export.</p>
+<p><strong>The function generator</strong> has two analog outputs that can produce sine, square, triangle, ramp and noise, plus any shape you draw with the mouse. A third output gives a fast digital pulse, from 1 Hz to 10 MHz.</p>
+<figure><a href="images/03-generator.png"><img src="images/03-generator.png" alt="The function generator panel, with two analog channels and a pulse output" width="1903" height="331" loading="lazy"></a><figcaption>The generator panel: two analog channels and the fast pulse output.</figcaption></figure>
+<h2>How it works</h2>
+<h3>Capturing a signal</h3>
+<p>Reading the ADC one sample at a time would be too slow and uneven. Instead, the ESP32's DMA hardware collects samples in the background and hands them over in blocks. The firmware converts each one to millivolts and stores it in a ring buffer.</p>
+<p>Then comes the trigger. Without one, a repeating wave starts at a random point on every redraw and seems to slide around the screen. The trigger waits for the signal to cross a chosen level in a chosen direction, and lines up every frame on that moment.</p>
+<p>Real signals are noisy, though, and noise can cross the level several times in a row. So the signal has to move 30 mV past the level on the other side before the trigger can fire again. The browser also estimates where the crossing fell <em>between</em> two samples, which makes the trace noticeably steadier.</p>
+<h3>Generating a signal</h3>
+<p>The generator uses a technique called direct digital synthesis. One cycle of the wave is stored as a 256-entry table. A timer fires 100,000 times a second, and each time the firmware moves a little further through the table and sends that value to the DAC.</p>
+<p>The size of the step sets the frequency: bigger steps get through the table faster. Position is tracked with a 32-bit number, so the frequency can be set in steps of about 23 millionths of a hertz.</p>
+<p>The timer runs on one of the ESP32's two cores and Wi-Fi runs on the other, so network traffic doesn't disturb the wave.</p>
+<p>The same idea is behind another project of mine. A friend and I made a <a href="https://github.com/muskaankarwa/FPGA-DDS-Function-Generator">DDS function generator in Verilog</a> for the Arty A7, an Artix-7 FPGA board. The heart of both is the same 32-bit counter. What surrounds it is very different:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>FPGA version</th>
+<th>ScopeGen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps per second</td>
+<td>100 million</td>
+<td>100,000</td>
+</tr>
+<tr>
+<td>Sine table</td>
+<td>1024 entries</td>
+<td>256 entries</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>1-bit delta-sigma stream, needs a filter</td>
+<td>8-bit DAC</td>
+</tr>
+<tr>
+<td>Tested on</td>
+<td>Simulation so far</td>
+<td>Real hardware</td>
+</tr>
+</tbody>
+</table></div>
+<p>The FPGA gives every step its own dedicated logic. On the ESP32, the same job is a few lines of C that have to finish before the next timer tick.</p>
+<h3>Getting it to the browser</h3>
+<p>Captured frames travel over a WebSocket, up to about 33 per second. Only one frame is ever on its way at a time. If the Wi-Fi is slow, the display updates less often instead of falling further and further behind.</p>
+<p>The browser does the heavier work: drawing, measurements, math and the FFT. The interface is plain HTML, CSS and JavaScript, about 80 KB in total, stored inside the firmware.</p>
+<h2>The bug that looked like bad wiring</h2>
+<p>For testing, I used two boards: one to generate, one to measure. I set a sine wave, connected the wire, and got a flat line. When I pulled the wire out, a square wave appeared.</p>
+<p>It was exactly backwards: a signal with nothing connected, and nothing when connected.</p>
+<p>The square wave turned out to be harmless. A loose wire on a sensitive input acts as an antenna and picks up hum from the mains wiring in the room. The scope was working. The flat line was the real clue: the generator was holding its pin at a constant voltage.</p>
+<p>The cause was a single bit. The ESP32's DAC can take its data from two places: a register that software writes to, or a built-in cosine generator. For speed, my code wrote straight to the register. But <strong>after a reset, the chip listens to the cosine generator</strong>, which is switched off by default. My sine wave was being written 100,000 times a second to a register nothing was reading.</p>
+<p>The official driver function selects the right source as a side effect, and I had bypassed it. The fix was to call it once at startup:</p>
+<pre><code class="language-c">ESP_ERROR_CHECK(dac_oneshot_output_voltage(s_dac[i], 0));
+</code></pre>
+<p>After that, the sine showed up.</p>
+<figure><a href="images/06-sine-working.png"><img src="images/06-sine-working.png" alt="A 1 kHz sine wave on the scope screen" width="1536" height="470" loading="lazy"></a><figcaption>A 1 kHz sine from the generator, captured by the scope.</figcaption></figure>
+<p>That sine isn't quite smooth, though. It has fine teeth all the way up and down. I put that down to noise, and I was wrong.</p>
+<h2>The bug hiding in my screenshots</h2>
+<p>I found the second bug while collecting pictures for this post. This is a square wave:</p>
+<figure><a href="images/08-swap-square.png"><img src="images/08-swap-square.png" alt="A square wave with thin extra spikes beside some of its edges" width="1600" height="740" loading="lazy"></a><figcaption>Some edges have a thin extra spike beside them.</figcaption></figure>
+<p>At some edges, the signal goes up, down, and up again. That could still have been noise. So I looked at a square wave passed through a resistor and a capacitor, which should round each edge into a smooth curve:</p>
+<figure class="narrow"><a href="images/09-swap-zoom.png"><img src="images/09-swap-zoom.png" alt="A close-up of a rising edge that climbs in a zigzag, dropping back after every step" width="480" height="1590" loading="lazy"></a><figcaption>One rising edge, zoomed in. It drops back after every step.</figcaption></figure>
+<p>A capacitor that's charging doesn't step backwards every other sample. The voltage was fine, so the samples had to be <strong>in the wrong order</strong>.</p>
+<p>They were. On the original ESP32, fast ADC readings pass through the I2S hardware, which stores 16-bit samples with each pair swapped: 2, 1, 4, 3. It's mentioned in the I2S section of Espressif's documentation, but I was using the ADC driver and never thought to look there. My code read them in the order they arrived.</p>
+<p>The fix is to read each pair back to front:</p>
+<pre><code class="language-c">uint32_t j = i ^ SOC_ADC_DIGI_RESULT_BYTES;
+</code></pre>
+<figure><a href="images/10-sine-fixed.png"><img src="images/10-sine-fixed.png" alt="A smooth sine wave on the scope screen" width="1536" height="430" loading="lazy"></a><figcaption>A 500 Hz sine after the fix, with the resistor and capacitor still attached. The teeth are gone, and only small, irregular noise is left.</figcaption></figure>
+<h2>What the bugs taught me</h2>
+<ul>
+<li><strong>A floating input isn't a zero input.</strong> If you see a signal with nothing connected, suspect hum before you suspect the code.</li>
+<li><strong>If you bypass a driver for speed, find out what else it was doing.</strong> The write itself was correct. The setup around it was missing.</li>
+<li><strong>Noise is random. If the roughness has a pattern, it's probably a bug.</strong> Averaging made my trace look better, which only hid the problem.</li>
+</ul>
+<h2>Going beyond 3.3 volts</h2>
+<p>On its own, the ESP32 can only measure and generate voltages between 0 and 3.3 V. For anything higher, it needs a small circuit outside the board. I've designed and simulated the two below, but I haven't built them yet.</p>
+<h3>Measuring higher voltages</h3>
+<p>Two resistors are enough to shrink a signal. R1 goes from the signal to the ESP32's pin, and R2 goes from the pin to ground:</p>
+<pre><code class="language-text">input voltage = pin voltage × (1 + R1/R2)
+</code></pre>
+<p>With 18 kΩ and 2 kΩ, that's a factor of 10, so a 30 V input reaches the pin as 3 V.</p>
+<p>Negative voltages need one more trick. If R2 is split into two resistors, one to ground and one to the 3.3 V supply, a 0 V input sits at about 1.5 V on the pin. The signal can then swing both ways. My version accepts about ±14 V, with two diodes to protect the pin.</p>
+<p>In ScopeGen, I type in R1 and R2, and every reading shows the real voltage. For the shifted version, I connect the input to ground and press <strong>Set zero</strong>.</p>
+<h3>Generating higher voltages</h3>
+<p>The function generator needs the opposite: an amplifier. I designed one around a 741 op-amp running from 30 V. Two resistors set how much it amplifies:</p>
+<pre><code class="language-text">amplifier output = pin voltage × (1 + R2/R1)
+</code></pre>
+<figure><a href="images/11-amplifier.png"><img src="images/11-amplifier.png" alt="Circuit diagram of a 741 op-amp amplifier with a gain of about 9, between GPIO25 and the output" width="1771" height="862" loading="lazy"></a><figcaption>The amplifier. R1 is the 10 kΩ resistor below pin 2, and R2 is the 82 kΩ one. The full diagram, with the power supply and protected input, is in the repo's <code>docs</code> folder.</figcaption></figure>
+<p>With 10 kΩ and 82 kΩ, the gain is 9.2. So I enter those two values, ask for 24 V peak-to-peak, and ScopeGen makes the pin produce 2.6 V. The 741 is an old, slow chip, so at that size it only keeps up to about 5 kHz. Above that, the sine starts turning into a triangle.</p>
+<p>These settings only correct the numbers on the screen. <strong>They can't protect a pin</strong>, so the circuit has to be there first, and none of this is meant for mains voltage.</p>
+<h2>What it can't do</h2>
+<p>This doesn't replace a bench oscilloscope.</p>
+<ul>
+<li><strong>Voltage:</strong> on its own, the board only handles 0 to 3.3 V. A higher or negative voltage can damage it, so connect those signals through the circuits above, never directly.</li>
+<li><strong>Speed:</strong> it's best for signals up to a few tens of kilohertz. That covers audio, sensors and slow PWM, but not fast digital buses.</li>
+<li><strong>Precision:</strong> the outputs are 8-bit, so the steps are visible if you zoom in. They update 100,000 times a second, which leaves only ten steps per cycle for a 10 kHz sine.</li>
+<li><strong>Drive strength:</strong> the analog outputs are weak, especially when pulling a voltage down. With a 1 kΩ resistor and a 100 nF capacitor attached, a square wave rose in a quick curve but took about 0.6 ms to fall.</li>
+</ul>
+<h2>Try it</h2>
+<p>You need an ESP32 board, a USB cable and one jumper wire. Flash the firmware, join the <code>ScopeGen</code> Wi-Fi network and open <code>http://192.168.4.1/</code>. Then connect GPIO25 to GPIO36 and press <strong>Autoset</strong>. The board will be measuring its own sine wave.</p>
+<p>You can also try the interface with no hardware. Open <code>web/index.html</code> from the repo and it runs against a simulated board.</p>
+<p>The code and full instructions are on GitHub: <strong><a href="https://github.com/SarvaarthN/esp32-scopegen">SarvaarthN/esp32-scopegen</a></strong></p>
+<h2>What's next</h2>
+<p>The next step is to build the divider and the amplifier, and measure them with the scope they were made for.</p>
+<p>The FPGA generator is still waiting for its first test on a real board too. When that happens, there's finally a scope to look at it with.</p>
+        </article>
+    </main>
+    <footer>
+        <p>&copy; 2026 Sarvaarth Narang</p>
+    </footer>
+</body>
+</html>
